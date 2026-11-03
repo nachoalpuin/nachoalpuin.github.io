@@ -268,6 +268,7 @@ html.lb-lock{overflow:hidden}
 .textlink.hero-more:hover svg{transform:translateX(3px)}
 .about-head{padding-top:clamp(40px,5vw,72px)}
 .about-head h1{margin:0;font-size:clamp(32px,3.1vw,44px);line-height:1.05;font-weight:500;letter-spacing:-.025em}
+.about-head h1 .sep{font-style:normal;margin:0 .3em}
 .about-head h1 span{display:block;margin-top:12px;font-size:clamp(17px,1.55vw,22px);font-weight:400;letter-spacing:-.01em;line-height:1.2;color:var(--soft)}
 .about-sec{margin-top:clamp(56px,6vw,96px)}
 .about-sec .row{padding-top:var(--title-space)}
@@ -564,7 +565,7 @@ span.tr-rise{width:auto}
     <div class="crumb"><a href="#top"><svg aria-hidden="true"><use href="#i-left"/></svg>All work</a></div>
 
     <header class="about-head">
-      <h1>About me<span>Design lead · Branding · UX/UI</span></h1>
+      <h1>About me<span>Design lead <i class="sep" aria-hidden="true">·</i> Branding <i class="sep" aria-hidden="true">·</i> UX/UI</span></h1>
     </header>
 
     <section class="about-sec">
@@ -680,8 +681,8 @@ span.tr-rise{width:auto}
 <section style="display: flex; flex-wrap: wrap; gap: 24px 40px; border-top: 1px solid #DAD6CE; padding-top: 48px">
 <h2 style="margin: 0; flex: 1 1 240px; font-size: 14px; font-weight: 500; color: #64615B">Overview</h2>
 <div style="flex: 3 1 560px; max-width: 820px; display: flex; flex-direction: column; gap: 16px; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.65; color: #5E5A53">
-<p style="margin: 0">American Valiant is a premium western clothing and leather goods brand. Everything is made in America and built to last for decades: boots, hats, shirts and jackets that work on a ranch or in the city, and look better the longer you own them. Valiant means brave, not loud.</p>
-<p style="margin: 0">The identity looks to old American bootmakers, hatters and mills, brands that lasted because they never chased trends. It skips the rope lettering and rawhide clichés and keeps three things: a serif wordmark, a ring of stars from early American flags, and an AV monogram that works as a brand iron or a crest.</p>
+<p style="margin: 0">American Valiant is a premium Western clothing and leather goods brand rooted in American craftsmanship. Made in the USA and built to last for decades, its boots, hats, shirts, and jackets are designed to feel equally at home on a ranch or in the city, gaining character with age. The brand embodies a quiet confidence, where strength comes from quality, authenticity, and timeless design rather than making a statement.</p>
+<p style="margin: 0">The visual identity draws inspiration from historic American bootmakers, hatters, and textile mills, brands that built their reputations on craftsmanship rather than trends. Avoiding traditional Western clichés like rope lettering and rawhide textures, the identity focuses on three distinctive elements: a classic serif wordmark, a ring of stars inspired by early American flags, and an AV monogram that works as both a branding iron and a heritage crest.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 24px 40px; margin-top: 24px; padding-top: 24px; border-top: 1px solid #DAD6CE; font-size: 14px; line-height: 1.45; color: #2A2925">
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 13px; font-weight: 500; color: #64615B">Sector</h3><div>Apparel, Footwear &amp; Leather Goods</div></div>
 <div style="flex: 0 1 120px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 13px; font-weight: 500; color: #64615B">Timeline</h3><div>2025</div></div>
@@ -1440,24 +1441,6 @@ var setDur=function(){var r=pan.naturalHeight/pan.naturalWidth;a.style.setProper
   window.addEventListener('resize',function(){movePill(seg.querySelector('[aria-selected="true"]'));});
   requestAnimationFrame(function(){setFilter(seg.querySelector('[data-filter="all"]'),false);});
 
-  /* ---------- intro: line up the top of the headline's capitals with the top of the paragraph's first line ---------- */
-  var heroH=document.querySelector('.hero h1'),heroFoot=document.querySelector('.hero-foot'),heroP=heroFoot&&heroFoot.querySelector('p');
-  function capTop(el){ /* distance from the element's top to the top of its first line's capitals */
-    var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*1.2;
-    var c=document.createElement('canvas').getContext('2d');c.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;
-    var m=c.measureText('H'),asc=m.fontBoundingBoxAscent||fs*.95,desc=m.fontBoundingBoxDescent||fs*.25,cap=m.actualBoundingBoxAscent||fs*.7;
-    return (lh-(asc+desc))/2+asc-cap;
-  }
-  function fitHero(){
-    if(!heroH||!heroP)return;
-    heroFoot.style.marginTop='';heroH.style.marginTop='';
-    if(window.innerWidth<900)return;
-    var d=capTop(heroH)-capTop(heroP);
-    if(d>0)heroFoot.style.marginTop=d+'px';else heroH.style.marginTop=(-d)+'px';
-  }
-  fitHero();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHero);
-  var fitT;window.addEventListener('resize',function(){clearTimeout(fitT);fitT=setTimeout(fitHero,60);});
 
   /* ---------- lightbox for the pieces in More work ---------- */
   var lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbClose=document.getElementById('lb-close'),lbFrom=null;
@@ -1493,6 +1476,58 @@ var setDur=function(){var r=pan.naturalHeight/pan.naturalWidth;a.style.setProper
     if(!lb.hidden&&(e.target===lb||e.target.closest('#lb-close')))lbShut();
   });
   window.addEventListener('keydown',function(e){if(e.key==='Escape')lbShut();if(e.key==='Tab'&&!lb.hidden){e.preventDefault();lbClose.focus();}});
+
+  /* ---------- intro (desktop): line up the top of the paragraph's capitals
+     with the top of the headline's lowercase letters ---------- */
+  var heroH=document.querySelector('.hero h1'),heroFoot=document.querySelector('.hero-foot'),heroP=heroFoot&&heroFoot.querySelector('p');
+  function liftY(el){ /* sum of translateY on el and its ancestors, so measurements ignore the entrance animation */
+    var y=0;for(var n=el;n&&n!==document.body;n=n.parentElement){var t=getComputedStyle(n).transform;if(t&&t!=='none')y+=new DOMMatrixReadOnly(t).m42;}
+    return y;
+  }
+  function inkTop(el,ch){ /* page position of the top of glyph ch's ink, on the element's first line */
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,i=-1;
+    while((n=w.nextNode())){i=n.textContent.indexOf(ch);if(i>-1)break;}
+    if(!n)return null;
+    var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);
+    var rect=r.getBoundingClientRect(),cs=getComputedStyle(el);
+    var c=document.createElement('canvas').getContext('2d');c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+    var m=c.measureText(ch);
+    return rect.top-liftY(n.parentElement)+(m.fontBoundingBoxAscent-m.actualBoundingBoxAscent);
+  }
+  function alignHero(){
+    if(!heroH||!heroP)return;
+    heroFoot.style.marginTop='';
+    if(window.innerWidth<900)return;
+    /* paragraph cap height (top of "W") meets the top of the headline's lowercase letters */
+    var capI=inkTop(heroH,'I'),capW=inkTop(heroP,'W');
+    if(capI==null||capW==null)return;
+    var hs=getComputedStyle(heroH),c=document.createElement('canvas').getContext('2d');
+    c.font=hs.fontWeight+' '+hs.fontSize+' '+hs.fontFamily;
+    var xTop=capI+(c.measureText('I').actualBoundingBoxAscent-c.measureText('x').actualBoundingBoxAscent);
+    heroFoot.style.marginTop=(xTop-capW)+'px';
+  }
+  /* even space above and below the hero: nav bottom -> top of the headline's capitals
+     equals lowest hero content ("More about me") -> the Sites divider */
+  var sitesSec=document.getElementById('sites');
+  function docTop(el){var y=0;for(var n=el;n;n=n.offsetParent)y+=n.offsetTop;return y;} /* layout position, unaffected by animations */
+  function evenHero(){
+    if(!heroH||!sitesSec)return;
+    sitesSec.style.marginTop='';
+    var hs=getComputedStyle(heroH),c=document.createElement('canvas').getContext('2d');
+    c.font=hs.fontWeight+' '+hs.fontSize+' '+hs.fontFamily;
+    var m=c.measureText('I'),lh=parseFloat(hs.lineHeight);
+    var capTop=docTop(heroH)+(lh-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent;
+    var navB=document.getElementById('nav').offsetHeight;
+    var bottom=0;
+    [].forEach.call(document.querySelectorAll('.hero h1,.hero-foot p,.hero-more'),function(el){bottom=Math.max(bottom,docTop(el)+el.offsetHeight);});
+    var sep=docTop(sitesSec);
+    var cur=parseFloat(getComputedStyle(sitesSec).marginTop);
+    sitesSec.style.marginTop=Math.max(0,cur+((capTop-navB)-(sep-bottom)))+'px';
+  }
+  function layoutHero(){alignHero();evenHero();}
+  layoutHero();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutHero);
+  var alignT;window.addEventListener('resize',function(){clearTimeout(alignT);alignT=setTimeout(layoutHero,60);});
 
   /* ---------- shared contact block ---------- */
   var tpl=document.getElementById('contact-tpl');
