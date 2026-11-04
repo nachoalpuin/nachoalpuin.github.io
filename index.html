@@ -481,9 +481,9 @@ span.tr-rise{width:auto}
   <div class="wrap" id="top">
     <!-- ---------- INTRO ---------- -->
     <header class="hero">
-      <h1><span class="hl">I design brands and digital experiences.</span></h1>
+      <h1><span class="hl">I design brands and experiences.</span></h1>
       <div class="hero-foot">
-        <p>With over 15 years of experience across graphic design, branding, and UX/UI, including leading design teams, I combine visual creativity with product thinking to create work that looks great, feels intuitive, and delivers results.</p>
+        <p>I’ve spent over 15 years designing brand identities, websites, and digital products, while also leading UX/UI teams. I combine visual creativity with product thinking to build experiences that look great, feel intuitive, and deliver results.</p>
         <a class="textlink hero-more" href="#about">More about me <svg aria-hidden="true"><use href="#i-right"/></svg></a>
       </div>
     </header>
@@ -1494,12 +1494,21 @@ var setDur=function(){var r=pan.naturalHeight/pan.naturalWidth;a.style.setProper
     var m=c.measureText(ch);
     return rect.top-liftY(n.parentElement)+(m.fontBoundingBoxAscent-m.actualBoundingBoxAscent);
   }
+  function capTopOf(el){ /* top of capital letters on the element's first line, whatever the text */
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n=w.nextNode();
+    if(!n||!n.textContent.length)return null;
+    var r=document.createRange();r.setStart(n,0);r.setEnd(n,1);
+    var rect=r.getBoundingClientRect(),cs=getComputedStyle(el),c=document.createElement('canvas').getContext('2d');
+    c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+    var m=c.measureText('H');
+    return rect.top-liftY(n.parentElement)+(m.fontBoundingBoxAscent-m.actualBoundingBoxAscent);
+  }
   function alignHero(){
     if(!heroH||!heroP)return;
     heroFoot.style.marginTop='';
     if(window.innerWidth<900)return;
     /* paragraph cap height (top of "W") meets the top of the headline's lowercase letters */
-    var capI=inkTop(heroH,'I'),capW=inkTop(heroP,'W');
+    var capI=inkTop(heroH,'I'),capW=capTopOf(heroP);
     if(capI==null||capW==null)return;
     var hs=getComputedStyle(heroH),c=document.createElement('canvas').getContext('2d');
     c.font=hs.fontWeight+' '+hs.fontSize+' '+hs.fontFamily;
